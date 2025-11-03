@@ -1,0 +1,37 @@
+﻿<Window x:Class="WpfApp4.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp4"
+        mc:Ignorable="d"
+        Title="Розпізнавання погоди" Height="650" Width="800"
+        Loaded="Window_Loaded">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Аналізатор погоди" FontSize="24" HorizontalAlignment="Center" Margin="0,10,0,10"/>
+
+        <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="1" Margin="10">
+            <Image x:Name="ImgDisplay" Margin="5"/>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Vertical" HorizontalAlignment="Center">
+
+            <Button x:Name="BtnTrainModel" Content="1. Навчити модель" Width="250" Height="40" FontSize="16" Click="BtnTrainModel_Click" Margin="5" Background="LightGreen"/>
+
+            <Button x:Name="BtnLoadImage" Content="2. Завантажити фото для аналізу" Width="250" Height="40" FontSize="16" Click="BtnLoadImage_Click" Margin="5" IsEnabled="False"/>
+
+            <TextBlock Text="Прогноз:" FontSize="18" Margin="0,15,0,0" HorizontalAlignment="Center"/>
+            <TextBlock x:Name="TxtPrediction" Text="---" FontSize="22" FontWeight="Bold" Foreground="Blue" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+
+            <Button x:Name="BtnTrainWrong" Content="Невірно! Потрібно навчити" Width="250" Height="30" Background="LightCoral" Margin="0,20,0,10" Click="BtnTrainWrong_Click" IsEnabled="False"/>
+
+            <TextBlock x:Name="TxtStatus" Text="Статус: Ініціалізація..." HorizontalAlignment="Center" Margin="0,10,0,0" FontStyle="Italic"/>
+        </StackPanel>
+    </Grid>
+</Window>
